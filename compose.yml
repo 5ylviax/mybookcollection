@@ -1,14 +1,25 @@
 services:
-  postgres:
-  image: postgres:18
-  container_name: postgres
-  restart: unless-stopped
-  enviroments:
-    POSTGRES_USER: postgres
-    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-  volumes:
-    - postgres_data:/var/lib/postgresql
-  ports:
-  - "127.0.0.1:5432:5432"
+  db:
+    image: postgres:18
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "127.0.0.1:5050:80"
+    depends_on:
+      - db
+
 volumes:
-  postgres_data
+  pgdata:

@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS users (
     id       SERIAL,
     username TEXT NOT NULL,
     email    TEXT NOT NULL,
-    CONSTRAINT pk_app_user  PRIMARY KEY (id),
+    CONSTRAINT pk_user      PRIMARY KEY (id),
     CONSTRAINT uq_user_name UNIQUE (username),
     CONSTRAINT uq_user_email UNIQUE (email)
 );
@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS user_read (
     start_date  DATE,
     finish_date DATE,
     CONSTRAINT pk_user_read  PRIMARY KEY (user_id, work_id),
-    CONSTRAINT fk_ur_user    FOREIGN KEY (user_id) REFERENCES app_user(id) ON DELETE CASCADE,
+    CONSTRAINT fk_ur_user    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     CONSTRAINT fk_ur_work    FOREIGN KEY (work_id) REFERENCES work(id)     ON DELETE CASCADE,
     CONSTRAINT ck_ur_status  CHECK (status IN ('plan_to_read','reading','completed','on_hold','dropped')),
     CONSTRAINT ck_ur_score   CHECK (score BETWEEN 1 AND 10),
@@ -119,6 +119,6 @@ CREATE TABLE IF NOT EXISTS user_owned (
     edition_id  INTEGER NOT NULL,
     acquired_at DATE,
     CONSTRAINT pk_user_owned PRIMARY KEY (user_id, edition_id),
-    CONSTRAINT fk_uo_user    FOREIGN KEY (user_id)    REFERENCES app_user(id) ON DELETE CASCADE,
+    CONSTRAINT fk_uo_user    FOREIGN KEY (user_id)    REFERENCES users(id)    ON DELETE CASCADE,
     CONSTRAINT fk_uo_edition FOREIGN KEY (edition_id) REFERENCES edition(id)  ON DELETE CASCADE
 );
