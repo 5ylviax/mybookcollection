@@ -12,6 +12,11 @@ A personal book collection management system designed to track the books I own (
 - **Reading tracker:** status (plan to read, reading, completed, on hold, dropped), a 1–10 score, and start/finish dates
 - **Subjects and genres**
 
+- dark mode 
+- news for next release for comics 
+- marks if the serires is completed
+
+
 
 ## Tech Stack
 
