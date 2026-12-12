@@ -1,34 +1,26 @@
 package handlers
 
-import (
-	"context"
-	"encoding/json"
-	"net/http"
+// type BookService interface {
+// 	GetBooks(ctx context.Context) ([]models.Book, error)
+// }
 
-	"github.com/5ylviax/moldedbooks/internal/models"
-)
+// type BookHandler struct {
+// 	service BookService
+// }
 
-type BookService interface {
-	GetBooks(ctx context.Context) ([]models.Book, error)
-}
+// func NewBookHandler(service BookService) *BookHandler {
+// 	return &BookHandler{service: service}
+// }
 
-type BookHandler struct {
-	service BookService
-}
+// func (h *BookHandler) GetBooks(w http.ResponseWriter, r *http.Request) {
+// 	books, err := h.service.GetBooks(r.Context())
 
-func NewBookHandler(service BookService) *BookHandler {
-	return &BookHandler{service: service}
-}
+// 	if err != nil {
+// 		http.Error(w, "Failed to retrieve books",
+// 			http.StatusInternalServerError)
+// 		return
+// 	}
 
-func (h *BookHandler) GetBooks(w http.ResponseWriter, r *http.Request) {
-	books, err := h.service.GetBooks(r.Context())
-
-	if err != nil {
-		http.Error(w, "Failed to retrieve books",
-			http.StatusInternalServerError)
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(books)
-}
+// 	w.Header().Set("Content-Type", "application/json")
+// 	json.NewEncoder(w).Encode(books)
+// }

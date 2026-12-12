@@ -12,9 +12,9 @@ import (
 	"time"
 
 	"github.com/5ylviax/moldedbooks/internal/database"
-	"github.com/5ylviax/moldedbooks/internal/handlers"
-	"github.com/5ylviax/moldedbooks/internal/repository"
-	"github.com/5ylviax/moldedbooks/internal/services"
+	// "github.com/5ylviax/moldedbooks/internal/handlers"
+	// "github.com/5ylviax/moldedbooks/internal/repository"
+	// "github.com/5ylviax/moldedbooks/internal/services"
 )
 
 func main() {
@@ -22,32 +22,41 @@ func main() {
 	// Establish a database connection pool
 	ctx := context.Background()
 
-	db, err := database.New(ctx, os.Getenv("DATABASE_URL"))
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		log.Fatal("DATABASE_URL is not set: start the app with `make run`, which loads .env")
+	}
+
+	db, err := database.New(ctx, dsn)
 	if err != nil {
-		log.Fatal(err)
+		slog.Error("database connection failed", "err", err)
+		os.Exit(1)
 	}
 	defer db.Close()
 
-	if err := database.Migrate(ctx, db); err != nil {
-		log.Fatal(err)
-	}
-
 	slog.Info("database initialized successfully")
 
+	if err := database.Migrate(ctx, db); err != nil {
+		slog.Error("migration failed", "err", err)
+		os.Exit(1)
+	}
+
+	slog.Info("migration applied")
+
 	// Initialize repositories
-	repos := repository.NewRepositories(db)
+	// repos := repository.NewRepositories(db)
 
-	// Initialize services
-	bookService := services.NewBookService(repos.Books)
+	// // Initialize services
+	// bookService := services.NewBookService(repos.Books)
 
-	// Initialize handlers
-	h := handlers.NewHandlers(bookService)
+	// // Initialize handlers
+	// h := handlers.NewHandlers(bookService)
 
 	mux := http.NewServeMux()
 
-	const v1 = "/api/v1"
+	// const v1 = "/api/v1"
 
-	mux.HandleFunc("GET "+v1+"/books", h.Books.GetBooks)
+	// mux.HandleFunc("GET "+v1+"/books", h.Books.GetBooks)
 
 	slog.Info("handlers initialized")
 

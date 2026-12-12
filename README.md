@@ -1,8 +1,9 @@
-# Molded Books
+# My book collection
+
 A personal book collection management system designed to track the books I own (novels, comics and manga), prevent duplicate entries, and organize multiple authors and editions under a single book record.
 
+## Features
 
-## Features 
 - **One book, many editions:** a single book record can have hardcover, paperback, omnibus, tankōbon, ebook and other editions
 - **Series** with volume numbers
 - **Multiple contributors per book**, each with a role (author, co-author, writer, artist, translator, colorist, letterer)
@@ -12,16 +13,16 @@ A personal book collection management system designed to track the books I own (
 - **Reading tracker:** status (plan to read, reading, completed, on hold, dropped), a 1–10 score, and start/finish dates
 - **Subjects and genres**
 
-- dark mode 
-- news for next release for comics 
-- marks if the serires is completed
+## Planned
 
+- Dark mode
+- News about upcoming comic releases
+- Mark when a series is completed
 
+## Tech stack
 
-## Tech Stack
-
-| Layer | Tool |
-|---|---|
-|Backend| Go|
-|API | REST (`net/http`)| 
-|Database| PostgreSQL|
+| Layer    | Tool                        |
+|----------|-----------------------------|
+| Backend  | Go                          |
+| API      | REST (`net/http`)           |
+| Database | PostgreSQL (Docker Compose) |
