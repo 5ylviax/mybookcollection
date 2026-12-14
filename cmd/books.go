@@ -24,4 +24,7 @@ func (app *App) addBook(w http.ResponseWriter, r *http.Request) {
 	if err := json.NewEncoder(w).Encode(created); err != nil {
 		log.Printf("encode response: %v", err)
 	}
+	/* Test
+	curl.exe -X POST http://localhost:8080/api/v1/books -H "Content-Type: application/json" -d "{\"title\":\"The Hobbit\",\"author\":\"J.R.R. Tolkien\"}"
+	*/
 }

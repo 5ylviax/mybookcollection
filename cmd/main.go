@@ -47,9 +47,13 @@ func main() {
 
 	slog.Info("migration applied")
 
+	repo := repository.NewBookRepository(db)
+	bookService := services.NewBookService(repo)
+	slog.Info("services initialized")
+
 	app := &App{
 		Log:   log.Default(),
-		Books: services.NewBookService(repository.NewBookRepository(db)),
+		Books: bookService,
 	}
 
 	mux := http.NewServeMux()
@@ -67,19 +71,18 @@ func main() {
 		IdleTimeout:       60 * time.Second,
 	}
 
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	sigCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	log.Println("starting server goroutine...")
 	go func() {
-		slog.Info("starting server", "url", srv.Addr)
+		slog.Info("starting server goroutine...", "url", srv.Addr)
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			slog.Error("server stopped", "err", err)
 			os.Exit(1)
 		}
 	}()
 
-	<-ctx.Done()
+	<-sigCtx.Done()
 
 	slog.Info("shutting down")
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)

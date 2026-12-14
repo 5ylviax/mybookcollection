@@ -6,14 +6,16 @@ import (
 	"strings"
 
 	"github.com/5ylviax/moldedbooks/internal/models"
-	"github.com/5ylviax/moldedbooks/internal/repository"
 )
 
+type BookStore interface {
+	Insert(ctx context.Context, b models.Book) (models.Book, error)
+}
 type BookService struct {
-	books *repository.BookRepository
+	books BookStore
 }
 
-func NewBookService(r *repository.BookRepository) *BookService {
+func NewBookService(r BookStore) *BookService {
 	return &BookService{books: r}
 }
 
