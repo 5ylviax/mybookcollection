@@ -1,6 +1,9 @@
 package repository
 
 import (
+	"context"
+
+	"github.com/5ylviax/moldedbooks/internal/models"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -12,23 +15,10 @@ func NewBookRepository(db *pgxpool.Pool) *BookRepository {
 	return &BookRepository{db: db}
 }
 
-// func (r *BookRepository) GetBooks(ctx context.Context) ([]models.Book, error) {
-// 	rows, err := r.db.Query(ctx, `
-// 		SELECT id, title, author, COALESCE(isbn, ''), book_type, is_read
-// 		FROM books
-// 		ORDER BY id`)
-// 	if err != nil {
-// 		return nil, err
-// 	}
-// 	defer rows.Close()
-
-// 	books := []models.Book{} // an empty table returns [] instead of null
-// 	for rows.Next() {
-// 		var b models.Book
-// 		if err := rows.Scan(&b.ID, &b.Title, &b.Author, &b.ISBN, &b.BookType, &b.IsRead); err != nil {
-// 			return nil, err
-// 		}
-// 		books = append(books, b)
-// 	}
-// 	return books, rows.Err()
-// }
+func (r *BookRepository) Insert(ctx context.Context, b models.Book) (models.Book, error) {
+	err := r.db.QueryRow(ctx,
+		`INSERT INTO books (title, author, isbn, book_type, is_read)
+		 VALUES ($1,$2,$3,$4,$5) RETURNING id`,
+		b.Title, b.Author, b.ISBN, b.BookType, b.IsRead).Scan(&b.ID)
+	return b, err
+}

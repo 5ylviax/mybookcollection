@@ -23,7 +23,7 @@ tidy:
 
 run: export DATABASE_URL := $(DATABASE_URL)
 run:
-	go run .
+	go run ./cmd
 
 db-up:
 	docker compose up -d db

@@ -12,10 +12,14 @@ import (
 	"time"
 
 	"github.com/5ylviax/moldedbooks/internal/database"
-	// "github.com/5ylviax/moldedbooks/internal/handlers"
-	// "github.com/5ylviax/moldedbooks/internal/repository"
-	// "github.com/5ylviax/moldedbooks/internal/services"
+	"github.com/5ylviax/moldedbooks/internal/repository"
+	"github.com/5ylviax/moldedbooks/internal/services"
 )
+
+type App struct {
+	Log   *log.Logger
+	Books *services.BookService
+}
 
 func main() {
 
@@ -43,20 +47,14 @@ func main() {
 
 	slog.Info("migration applied")
 
-	// Initialize repositories
-	// repos := repository.NewRepositories(db)
-
-	// // Initialize services
-	// bookService := services.NewBookService(repos.Books)
-
-	// // Initialize handlers
-	// h := handlers.NewHandlers(bookService)
+	app := &App{
+		Log:   log.Default(),
+		Books: services.NewBookService(repository.NewBookRepository(db)),
+	}
 
 	mux := http.NewServeMux()
 
-	// const v1 = "/api/v1"
-
-	// mux.HandleFunc("GET "+v1+"/books", h.Books.GetBooks)
+	mux.HandleFunc("POST /api/v1/books", app.addBook)
 
 	slog.Info("handlers initialized")
 
