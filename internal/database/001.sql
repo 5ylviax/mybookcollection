@@ -62,8 +62,8 @@ CREATE TABLE IF NOT EXISTS work (
     work_kind TEXT NOT NULL,
     CONSTRAINT pk_work PRIMARY KEY (id),
     CONSTRAINT fk_work_series FOREIGN KEY (series_id) REFERENCES series(id),
-    CONSTRAINT uq_work_volume UNIQUE (series_id, work_kind, volume_no)
-    CONSTRAINT pk_work CHECK(work_kind IN (
+    CONSTRAINT uq_work_volume UNIQUE (series_id, work_kind, volume_no),
+    CONSTRAINT ck_work_kind CHECK (work_kind IN (
         'book', 'manga_volume', 'comic_issue', 'collection', 'unclassified'
     ))
 );
