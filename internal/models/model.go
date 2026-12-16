@@ -8,6 +8,3 @@ type Book struct {
 	BookType string `json:"bookType"`
 	IsRead   bool   `json:"isRead"`
 }
-
-type User struct {
-}
