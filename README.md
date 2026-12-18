@@ -25,4 +25,4 @@ A personal book collection management system designed to track the books I own (
 |----------|-----------------------------|
 | Backend  | Go                          |
 | API      | REST (`net/http`)           |
-| Database | PostgreSQL (Docker Compose) |
+| Database | PostgreSQL                  |
