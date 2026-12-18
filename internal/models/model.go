@@ -8,8 +8,3 @@ type Book struct {
 	BookType string `json:"bookType"`
 	IsRead   bool   `json:"isRead"`
 }
-
-type OpenLibraryResponse struct {
-	NumFound int       `json:"numFound"`
-	Docs     []BookDoc `json:"docs"`
-}

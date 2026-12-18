@@ -58,7 +58,9 @@ func main() {
 
 	mux := http.NewServeMux()
 
+	// Incoming Request
 	mux.HandleFunc("POST /api/v1/books", app.addBook)
+	// Outgoing Request
 
 	slog.Info("handlers initialized")
 
